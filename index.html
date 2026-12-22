@@ -1,0 +1,26 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Tabata">
+<link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.json"><title>Tabata</title>
+<style>
+:root{--bg:#fff;--tx:#14161f;--ac:#283593;--ln:#c9cde4}
+@media(prefers-color-scheme:dark){:root{--bg:#10142b;--tx:#fff;--ac:#9fa8ff;--ln:#343b66;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,sans-serif;background:var(--bg);color:var(--tx)}
+main{max-width:480px;margin:auto;padding:calc(env(safe-area-inset-top) + 12px) 16px 40px}
+h1{margin:4px 0 12px;font-size:28px}button{font:inherit;border:0;border-radius:10px;padding:10px 14px;background:var(--ac);color:var(--bg);font-weight:600}
+.s{background:none;color:var(--ac);padding:8px}.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.it{border-bottom:1px solid var(--ln);padding:12px 0}
+input[type=text],input[type=number]{font:inherit;font-size:18px;background:none;color:var(--tx);border:0;border-bottom:1px solid var(--ln);text-align:center;width:100%;padding:6px}
+.f{display:grid;grid-template-columns:44px 1fr;border-bottom:1px solid var(--ln);padding:8px 0;text-align:center;font-weight:600}
+.f i{font-style:normal;font-size:28px;align-self:center}.f input[type=number]{width:90px;border:0}
+.b{width:44px;height:44px;border-radius:50%;padding:0;font-size:26px}
+img{max-height:90px;max-width:100%;border-radius:8px}
+#run{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 16px 16px}
+#run h2{font-size:36px;margin:0}#t{font-size:120px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+#run button{background:#fff;color:#14161f;min-width:90px}
+</style></head><body><main id="m"></main>
+<div id="run"><div><h2 id="ph"></h2><div id="ds"></div></div><img id="pi" alt=""><div id="t"></div><div id="info"></div>
+<div class="row"><button onclick="skip(-1)">Indietro</button><button id="pa" onclick="pause()">Pausa</button><button onclick="skip(1)">Avanti</button></div>
+<div class="row"><button id="mu" onclick="toggleMusic()"></button><label>Volume <input type="range" id="vo" min="0" max="1" step="0.05" oninput="setVol(this.value)"></label></div>
+<button onclick="stop()">Esci</button></div>
+<script src="app.js"></script></body></html>
